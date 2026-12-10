@@ -1,6 +1,7 @@
 /* レスポンシブ */
 @media (max-width: 900px) {
   .site-header {
+    min-height: 70px;
     height: 70px;
     overflow: hidden;
     transition: height 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -21,6 +22,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 0 20px;
+    gap: 0;
     height: auto;
     min-height: 70px;
   }
@@ -82,8 +84,8 @@
 
   .nav-link {
     font-size: 15px;
-    white-space: nowrap;
-    padding: 10px 0;
+    white-space: normal;
+    padding: 10px 12px;
     background: transparent;
     border-radius: 0;
     width: 100%;

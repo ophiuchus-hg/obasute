@@ -94,4 +94,16 @@ export const galleries = {
       ],
     },
   ],
+  works: [
+    {
+      keyword: "冠着山・日展入選者の作品",
+      note: "冠着山を描いた日展入選者の絵画作品。",
+      author: "小出義久氏 (2022年と2025年の二回、「妙高山」で日展入選。白日会準会員・千曲市屋代)",
+      date: "2026/11/28",
+      photos: [
+        { src: "assets/works/painting_winter_kamuriki.jpg", alt: "「冬の冠着山」　(千曲市桑原から)" },
+        { src: "assets/works/painting_autumn_kamuriki.jpg", alt: "「紅葉の冠着山」(冠着橋から)" },
+      ],
+    },
+  ],
 };

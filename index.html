@@ -119,6 +119,7 @@
         <a href="#section-college" class="nav-link">冠着大学</a>
         <a href="#section-noh" class="nav-link">謡曲「姨捨」</a>
         <a href="#section-people" class="nav-link">山麓の人々</a>
+        <a href="#section-works" class="nav-link">作品紹介</a>
         <a href="#section-association" class="nav-link">冠着山の自然と文化遺産を保存する会</a>
         <a href="#section-links" class="nav-link">関連リンク</a>
       </nav>
@@ -326,7 +327,26 @@
           <h2 id="title-people">冠着山麓の人々</h2>
           <p class="section-lead"><span class="ib">歴史ある寺院や、麓の里で活動するコミュニティ、</span><span class="ib">人々をご紹介します。</span></p>
           <ul class="people-list" id="peopleItems"></ul>
-          <div class="association-box section-sub-block" id="section-association">
+        </div>
+      </section>
+
+      <section class="section-content section-alt" id="section-works" aria-labelledby="title-works">
+        <div class="section-container">
+          <h2 id="title-works">
+            <span class="title-main-text">冠着山の作品紹介</span>
+            <span class="title-sub-text">(絵画・写真・文芸)</span>
+          </h2>
+          <p class="section-lead">
+            <span class="ib">冠着山（姨捨山）を題材とした</span>
+            <span class="ib">絵画・写真・文芸作品をご紹介します。</span>
+          </p>
+          <div class="works-thumb-grid" id="worksGallery"></div>
+        </div>
+      </section>
+
+      <section class="section-content" id="section-association" aria-label="冠着山の自然と文化遺産を保存する会・関連リンク">
+        <div class="section-container">
+          <div class="association-box">
             <h3>冠着山の自然と文化遺産を保存する会</h3>
             <div class="association-content">
               <div class="association-item">
@@ -350,6 +370,16 @@
       </section>
     </div>
   </main>
+
+  <dialog class="article-modal" id="articleModal" aria-labelledby="articleModalTitle">
+    <div class="article-modal-panel">
+      <div class="article-modal-header">
+        <h3 id="articleModalTitle"></h3>
+        <button class="article-modal-close" type="button" id="articleModalClose" aria-label="閉じる">×</button>
+      </div>
+      <div class="article-modal-body" id="articleModalBody"></div>
+    </div>
+  </dialog>
 
   <dialog class="image-lightbox" id="imageLightbox" aria-label="画像の拡大表示">
     <button class="lightbox-close" type="button" aria-label="閉じる">×</button>

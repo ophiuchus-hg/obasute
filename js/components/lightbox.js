@@ -83,6 +83,8 @@ function buildPhotoList(galleryKey, activePhoto, bookletPages) {
       src: page.src,
       alt: page.alt || `冊子「冠着山」 ${idx + 1}ページ`
     }));
+  } else if (galleryKey === "works" && Array.isArray(bookletPages)) {
+    activeGalleryPhotos = bookletPages;
   } else if (galleries[galleryKey]) {
     galleries[galleryKey].forEach((section) => {
       activeGalleryPhotos.push(...section.photos);

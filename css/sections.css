@@ -297,4 +297,217 @@ h2.reveal-title.visible::after {
   }
 }
 
+/* 冠着山の作品紹介セクション */
+.works-thumb-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.work-thumb-item {
+  margin: 0;
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+  transition: max-width 0.35s ease;
+}
+
+.work-thumb-item.is-expanded {
+  max-width: 840px;
+}
+
+.work-group-title {
+  margin: 0 0 16px;
+  font-size: 20px;
+  color: var(--forest-dark);
+  border-bottom: 2px solid var(--gold);
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.work-card {
+  background: var(--paper-strong);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.work-thumb-item:not(.is-expanded) .work-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--forest);
+  box-shadow: var(--shadow-hover);
+}
+
+.work-expanded-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.work-expanded-lead {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: left;
+}
+
+.work-collapse-button {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-strong);
+  color: var(--forest-dark);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.work-collapse-button:hover {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: #ffffff;
+}
+
+.work-expanded-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  background: var(--paper-strong);
+}
+
+.work-expanded-thumb {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  transition: var(--transition);
+}
+
+.work-expanded-thumb:hover {
+  transform: translateY(-3px);
+  border-color: var(--forest);
+  box-shadow: var(--shadow);
+}
+
+.work-thumb-button {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: center;
+}
+
+.work-thumb-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--paper);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.work-thumb-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-thumb-button:hover .work-thumb-frame img {
+  transform: scale(1.04);
+}
+
+.work-thumb-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(18, 54, 38, 0.8);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+  transition: opacity 0.25s ease, background-color 0.25s ease;
+}
+
+.work-thumb-button:hover .work-thumb-hint {
+  opacity: 1;
+  background: var(--gold);
+}
+
+.work-thumb-caption {
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--forest-dark);
+  line-height: 1.5;
+}
+
+.work-meta {
+  padding: 14px 18px 16px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  background: var(--paper-strong);
+}
+
+.work-author {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.work-date {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .works-thumb-grid {
+    gap: 20px;
+  }
+
+  .work-thumb-item,
+  .work-thumb-item.is-expanded {
+    max-width: 100%;
+  }
+
+  .work-expanded-header {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+  }
+
+  .work-expanded-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 14px;
+  }
+}
+
 

@@ -12,6 +12,115 @@ function setupImageLightbox(img, src, alt) {
   });
 }
 
+let articleModalInitialized = false;
+
+function openArticleModal(detail) {
+  const modal = document.querySelector("#articleModal");
+  const titleEl = document.querySelector("#articleModalTitle");
+  const bodyEl = document.querySelector("#articleModalBody");
+  const closeBtn = document.querySelector("#articleModalClose");
+  if (!modal || !titleEl || !bodyEl) return;
+
+  if (!articleModalInitialized) {
+    articleModalInitialized = true;
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => modal.close());
+    }
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.close();
+    });
+    modal.addEventListener("close", () => {
+      document.body.style.overflow = "";
+    });
+  }
+
+  if (detail.title) {
+    titleEl.textContent = detail.title;
+    titleEl.hidden = false;
+    modal.setAttribute("aria-labelledby", "articleModalTitle");
+    modal.removeAttribute("aria-label");
+  } else {
+    titleEl.textContent = "";
+    titleEl.hidden = true;
+    modal.removeAttribute("aria-labelledby");
+    modal.setAttribute("aria-label", detail.introHeading || "詳細情報");
+  }
+  bodyEl.replaceChildren();
+
+  if ((detail.introHeading || (detail.intro && detail.intro.length))) {
+    const introSection = document.createElement("section");
+    introSection.className = "article-modal-section";
+
+    if (detail.introHeading) {
+      const h4 = document.createElement("h4");
+      h4.textContent = detail.introHeading;
+      introSection.append(h4);
+    }
+
+    if (detail.intro && detail.intro.length) {
+      const introDiv = document.createElement("div");
+      introDiv.className = "article-modal-intro";
+      detail.intro.forEach((line) => {
+        const p = document.createElement("p");
+        p.textContent = line;
+        introDiv.append(p);
+      });
+      introSection.append(introDiv);
+    }
+
+    bodyEl.append(introSection);
+  }
+
+  if (detail.sections && detail.sections.length) {
+    detail.sections.forEach((sec) => {
+      const sectionEl = document.createElement("section");
+      sectionEl.className = "article-modal-section";
+
+      const h4 = document.createElement("h4");
+      h4.textContent = sec.heading;
+      sectionEl.append(h4);
+
+      if (sec.items && sec.items.length) {
+        const ul = document.createElement("ul");
+        ul.className = "article-modal-list";
+        sec.items.forEach((text) => {
+          const li = document.createElement("li");
+          li.textContent = text;
+          ul.append(li);
+        });
+        sectionEl.append(ul);
+      }
+
+      bodyEl.append(sectionEl);
+    });
+  }
+
+  if (detail.images && detail.images.length) {
+    const galleryDiv = document.createElement("div");
+    galleryDiv.className = "article-modal-images";
+    detail.images.forEach((imgData) => {
+      const figure = document.createElement("figure");
+      figure.className = "article-modal-figure";
+
+      const img = document.createElement("img");
+      img.src = imgData.src;
+      img.alt = imgData.caption || detail.title || "";
+      img.loading = "lazy";
+
+      const caption = document.createElement("figcaption");
+      caption.textContent = imgData.caption || "";
+
+      figure.append(img, caption);
+      galleryDiv.append(figure);
+    });
+    bodyEl.append(galleryDiv);
+  }
+
+  bodyEl.scrollTop = 0;
+  modal.showModal();
+  document.body.style.overflow = "hidden";
+}
+
 export function renderPeopleAndLinks() {
   const peopleContainer = document.querySelector("#peopleItems");
   const linksContainer = document.querySelector("#linksItems");
@@ -40,7 +149,25 @@ export function renderPeopleAndLinks() {
           img.src = item.img;
           img.alt = (item.imgAlts && item.imgAlts[0]) || `${item.title}`;
           img.className = "related-link-img";
-          setupImageLightbox(img, item.img, img.alt);
+          if (item.detailModal) {
+            img.style.cursor = "pointer";
+            img.setAttribute("role", "button");
+            img.setAttribute("tabindex", "0");
+            img.setAttribute("aria-label", `${item.title}の詳しい紹介を表示`);
+            img.addEventListener("click", (e) => {
+              e.stopPropagation();
+              e.preventDefault();
+              openArticleModal(item.detailModal);
+            });
+            img.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openArticleModal(item.detailModal);
+              }
+            });
+          } else {
+            setupImageLightbox(img, item.img, img.alt);
+          }
           container.append(img);
         } else if (item.imgs && item.imgs.length >= 2) {
           if (item.title.includes("ずくなし農園")) {
@@ -97,6 +224,15 @@ export function renderPeopleAndLinks() {
           );
           desc.innerHTML = parsed;
           container.append(desc);
+        }
+
+        if (item.detailModal) {
+          const detailBtn = document.createElement("button");
+          detailBtn.type = "button";
+          detailBtn.className = "people-detail-trigger";
+          detailBtn.textContent = "詳しい紹介を見る";
+          detailBtn.addEventListener("click", () => openArticleModal(item.detailModal));
+          container.append(detailBtn);
         }
 
         if (item.imgs && item.imgs.length >= 2 && !item.title.includes("ずくなし農園") && !item.title.includes("金井農園")) {

@@ -4,6 +4,7 @@
 // ==========================================
 
 import { legendData } from "./data/legend.js";
+import { galleries } from "./data/galleries.js";
 import { renderGallery } from "./components/gallery.js";
 import { renderTraining } from "./components/training.js";
 import { renderPeopleAndLinks } from "./components/people.js";
@@ -129,6 +130,168 @@ function initNohGallery() {
 }
 
 
+// 作品紹介ギャラリーの初期化
+function initWorksGallery() {
+  const container = document.querySelector("#worksGallery");
+  const worksSections = galleries.works || [];
+  if (!container || !worksSections.length) return;
+
+  container.replaceChildren(
+    ...worksSections
+      .filter((section) => section.photos && section.photos.length > 0)
+      .map((section) => {
+        const coverPhoto = section.photos[0];
+        const totalCount = section.photos.length;
+
+        const article = document.createElement("article");
+        article.className = "work-thumb-item reveal-card";
+
+        const heading = document.createElement("h3");
+        heading.className = "work-group-title";
+        heading.textContent = section.keyword;
+
+        const card = document.createElement("div");
+        card.className = "work-card";
+
+        // 初期表示（代表サムネイル1枚）
+        const coverView = document.createElement("div");
+        coverView.className = "work-cover-view";
+
+        const coverButton = document.createElement("button");
+        coverButton.type = "button";
+        coverButton.className = "work-thumb-button";
+        coverButton.setAttribute(
+          "aria-label",
+          totalCount > 1
+            ? `${section.keyword}（全${totalCount}点）のサムネイル一覧を表示`
+            : `${section.keyword}を拡大表示`
+        );
+        if (totalCount > 1) {
+          coverButton.setAttribute("aria-expanded", "false");
+        }
+
+        const coverFrame = document.createElement("span");
+        coverFrame.className = "work-thumb-frame";
+
+        const coverImg = document.createElement("img");
+        coverImg.src = coverPhoto.src;
+        coverImg.alt = coverPhoto.alt;
+        coverImg.loading = "lazy";
+
+        const coverHint = document.createElement("span");
+        coverHint.className = "work-thumb-hint";
+        coverHint.textContent = totalCount > 1 ? `全${totalCount}点・クリックで一覧表示` : "クリックで拡大";
+
+        coverFrame.append(coverImg, coverHint);
+
+        const coverCaption = document.createElement("span");
+        coverCaption.className = "work-thumb-caption";
+        coverCaption.textContent = coverPhoto.alt;
+
+        coverButton.append(coverFrame, coverCaption);
+        coverView.append(coverButton);
+        card.append(coverView);
+
+        // 複数作品がある場合：クリックで全サムネイルを展開し、各サムネイルクリックで拡大表示
+        if (totalCount > 1) {
+          const expandedView = document.createElement("div");
+          expandedView.className = "work-expanded-view";
+          expandedView.hidden = true;
+
+          const expandedHeader = document.createElement("div");
+          expandedHeader.className = "work-expanded-header";
+
+          const expandedLead = document.createElement("span");
+          expandedLead.className = "work-expanded-lead";
+          expandedLead.textContent = `全${totalCount}点（各画像をクリックすると拡大表示されます）`;
+
+          const collapseBtn = document.createElement("button");
+          collapseBtn.type = "button";
+          collapseBtn.className = "work-collapse-button";
+          collapseBtn.textContent = "閉じる";
+          collapseBtn.addEventListener("click", () => {
+            article.classList.remove("is-expanded");
+            expandedView.hidden = true;
+            coverView.hidden = false;
+            coverButton.setAttribute("aria-expanded", "false");
+          });
+
+          expandedHeader.append(expandedLead, collapseBtn);
+
+          const expandedGrid = document.createElement("div");
+          expandedGrid.className = "work-expanded-grid";
+
+          section.photos.forEach((photo) => {
+            const thumbBtn = document.createElement("button");
+            thumbBtn.type = "button";
+            thumbBtn.className = "work-thumb-button work-expanded-thumb";
+            thumbBtn.setAttribute("aria-label", `${photo.alt}を拡大表示`);
+
+            const frame = document.createElement("span");
+            frame.className = "work-thumb-frame";
+
+            const img = document.createElement("img");
+            img.src = photo.src;
+            img.alt = photo.alt;
+            img.loading = "lazy";
+
+            const hint = document.createElement("span");
+            hint.className = "work-thumb-hint";
+            hint.textContent = "クリックで拡大";
+
+            frame.append(img, hint);
+
+            const caption = document.createElement("span");
+            caption.className = "work-thumb-caption";
+            caption.textContent = photo.alt;
+
+            thumbBtn.append(frame, caption);
+            thumbBtn.addEventListener("click", () => openLightbox(photo, "works", section.photos));
+            expandedGrid.append(thumbBtn);
+          });
+
+          expandedView.append(expandedHeader, expandedGrid);
+          card.append(expandedView);
+
+          coverButton.addEventListener("click", () => {
+            article.classList.add("is-expanded");
+            coverView.hidden = true;
+            expandedView.hidden = false;
+            coverButton.setAttribute("aria-expanded", "true");
+          });
+        } else {
+          coverButton.addEventListener("click", () => openLightbox(coverPhoto, "works", section.photos));
+        }
+
+        if (section.author || section.date) {
+          const meta = document.createElement("div");
+          meta.className = "work-meta";
+
+          if (section.author) {
+            const author = document.createElement("p");
+            author.className = "work-author";
+            author.textContent = section.author;
+            meta.append(author);
+          }
+
+          if (section.date) {
+            const date = document.createElement("time");
+            date.className = "work-date";
+            date.dateTime = section.date.replace(/\//g, "-");
+            date.textContent = section.date;
+            meta.append(date);
+          }
+
+          card.append(meta);
+        }
+
+        article.append(heading, card);
+        return article;
+      })
+  );
+}
+
+
 document.addEventListener("DOMContentLoaded", () => {
   // 0. テーマ切り替えの初期化
   initTheme();
@@ -157,6 +320,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 6. 人々の描画
   renderPeopleAndLinks();
+
+  // 6.5 作品紹介ギャラリーの初期化
+  initWorksGallery();
 
   // 7. ブックレットリーダーのセットアップ
   initBooklet();
