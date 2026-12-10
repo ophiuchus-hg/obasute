@@ -193,7 +193,7 @@
   margin: 0;
   overflow: hidden;
   border-radius: 6px;
-  background: #f7f5ef;
+  background: var(--paper-alt);
 }
 
 .gallery-image-button {
@@ -236,7 +236,7 @@
 
 .flyer-gallery .keyword-photos img {
   object-fit: contain;
-  background: white;
+  background: var(--paper-strong);
   height: 100%;
 }
 

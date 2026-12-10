@@ -8,7 +8,8 @@ export function initScrollspy() {
 
   window.addEventListener("scroll", () => {
     let currentId = "";
-    const scrollPosition = window.scrollY + 100; // ヘッダーの高さを考慮したオフセット
+    const headerHeight = header ? header.offsetHeight : 80;
+    const scrollPosition = window.scrollY + headerHeight + 20; // ヘッダーの実際の高さを考慮したオフセット
 
     // ヘッダーのスクロール時のクラス制御
     if (header) {
@@ -16,12 +17,13 @@ export function initScrollspy() {
     }
 
     sections.forEach((section) => {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.offsetHeight;
+      const rect = section.getBoundingClientRect();
+      const sectionTop = rect.top + window.scrollY;
+      const sectionHeight = rect.height;
 
       if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
         // セクションのIDが hero の場合は、何もアクティブにしない（または最初のブックレット）
-        if (section.id !== "top") {
+        if (section.id && section.id !== "top") {
           currentId = `#${section.id}`;
         }
       }
@@ -39,7 +41,7 @@ export function initScrollspy() {
     });
 
     lastActiveId = currentId;
-  });
+  }, { passive: true });
 
   // スムーズスクロールイベントの紐付け（横方向のズレを防ぐため、縦方向のみスクロール）
   navLinks.forEach((link) => {
@@ -51,7 +53,9 @@ export function initScrollspy() {
       if (targetSection) {
         const htmlStyles = window.getComputedStyle(document.documentElement);
         const scrollPaddingTop = parseInt(htmlStyles.scrollPaddingTop) || 0;
-        const targetY = (window.scrollY || window.pageYOffset) + targetSection.getBoundingClientRect().top - scrollPaddingTop;
+        const headerHeight = header ? header.offsetHeight : scrollPaddingTop;
+        const offset = Math.max(scrollPaddingTop, headerHeight);
+        const targetY = (window.scrollY || window.pageYOffset) + targetSection.getBoundingClientRect().top - offset;
 
         window.scrollTo({
           top: targetY,

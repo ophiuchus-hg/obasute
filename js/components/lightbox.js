@@ -42,7 +42,7 @@ export function openLightbox(photo, galleryKey, bookletPages) {
 
   lightboxImg.src = photo.src;
   lightboxImg.alt = photo.alt;
-  lightboxCaption.textContent = photo.alt;
+  lightboxCaption.textContent = formatLightboxCaption(photo.alt);
 
   lightboxEl.showModal();
   document.body.style.overflow = "hidden"; // スクロール防止
@@ -98,11 +98,22 @@ function buildPhotoList(galleryKey, activePhoto, bookletPages) {
   }
 }
 
+function formatLightboxCaption(altText) {
+  const base = altText || "";
+  if (activeGalleryPhotos.length > 1) {
+    return `${base}（${currentPhotoIndex + 1} / ${activeGalleryPhotos.length}）`;
+  }
+  return base;
+}
+
 function closeLightbox() {
   if (!lightboxEl) return;
 
   lightboxEl.close();
-  document.body.style.overflow = ""; // スクロール有効化
+  const articleModal = document.querySelector("#articleModal");
+  if (!articleModal || !articleModal.open) {
+    document.body.style.overflow = ""; // スクロール有効化
+  }
 
   // イベントリスナーのクリーンアップ
   if (lightboxAbortController) {
@@ -195,7 +206,7 @@ function navigateLightbox(direction) {
     setTimeout(() => {
       lightboxImg.src = photo.src;
       lightboxImg.alt = photo.alt;
-      lightboxCaption.textContent = photo.alt;
+      lightboxCaption.textContent = formatLightboxCaption(photo.alt);
       lightboxImg.style.opacity = 1;
     }, 100);
   }

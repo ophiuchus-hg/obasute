@@ -29,7 +29,7 @@
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 10px;
-  background: white;
+  background: var(--paper-strong);
   box-shadow: var(--shadow);
 }
 

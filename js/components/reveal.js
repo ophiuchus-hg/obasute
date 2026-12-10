@@ -117,7 +117,7 @@ export function initRevealAnimations() {
             const progress = (viewportHeight - rect.top) / (viewportHeight + rect.height);
             const offset = (progress - 0.5) * 20; // -10px 〜 +10px の微妙な移動
             const heading = container.querySelector("h2");
-            if (heading) {
+            if (heading && heading.classList.contains("visible")) {
               heading.style.transform = `translateY(${offset * -0.5}px)`;
             }
           }

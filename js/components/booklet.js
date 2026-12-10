@@ -86,6 +86,10 @@ export function initBooklet() {
 
   // キーボード操作のリスナー（フォーカスが領域内にあるか、またはホバー時のみ動作）
   document.addEventListener("keydown", (event) => {
+    const lightbox = document.querySelector("#imageLightbox");
+    const articleModal = document.querySelector("#articleModal");
+    if ((lightbox && lightbox.open) || (articleModal && articleModal.open)) return;
+
     const bookletArea = document.querySelector("#bookletInline");
     if (!bookletArea) return;
 
