@@ -13,9 +13,10 @@
 
 .hero-bg-wrapper {
   position: absolute;
-  inset: 0;
+  inset: -12% 0 0 0;
   overflow: hidden;
   z-index: -2;
+  will-change: transform;
 }
 
 .hero img {

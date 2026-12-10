@@ -46,9 +46,10 @@ export function initBooklet() {
       btn.setAttribute("aria-label", `ページ ${index + 1} へ移動`);
 
       const img = document.createElement("img");
-      img.src = page.src;
+      img.src = page.thumb || page.src;
       img.alt = `ページ ${index + 1} のミニ画像`;
       img.loading = "lazy";
+      img.decoding = "async";
 
       const span = document.createElement("span");
       span.textContent = `P. ${index + 1}`;

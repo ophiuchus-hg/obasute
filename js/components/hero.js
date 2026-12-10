@@ -7,7 +7,8 @@ export function initHero() {
     heroImage.classList.add("kenburns-active");
   }
 
-  // ヒーローのスクロールパララックス効果
+  // ヒーローのスクロールパララックス効果（ラッパーを動かしてKen Burnsアニメとの競合を防止）
+  const heroBgWrapper = document.querySelector(".hero-bg-wrapper");
   const heroCopy = document.querySelector(".hero-copy");
 
   // rAF スロットリングでパフォーマンス改善
@@ -16,14 +17,14 @@ export function initHero() {
     if (!ticking) {
       requestAnimationFrame(() => {
         const scrolled = window.scrollY;
-        if (scrolled < window.innerHeight) {
-          if (heroImage) {
-            heroImage.style.transform = `scale(1.05) translateY(${scrolled * 0.12}px)`;
-          }
-          if (heroCopy) {
-            heroCopy.style.transform = `translateY(${scrolled * 0.18}px)`;
-            heroCopy.style.opacity = 1 - (scrolled / (window.innerHeight * 0.8));
-          }
+        const limit = window.innerHeight;
+        const clamped = Math.min(scrolled, limit);
+        if (heroBgWrapper) {
+          heroBgWrapper.style.transform = `translateY(${clamped * 0.12}px)`;
+        }
+        if (heroCopy) {
+          heroCopy.style.transform = `translateY(${clamped * 0.18}px)`;
+          heroCopy.style.opacity = Math.max(0, 1 - (clamped / (limit * 0.8)));
         }
         ticking = false;
       });

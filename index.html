@@ -22,7 +22,20 @@
   <meta name="twitter:description" content="長野県千曲市の名峰「冠着山（姨捨山／標高1,252m）」。信州百名山の登山ルート、姨捨伝説、ヒメボタル、修験道、冊子「冠着山」デジタル版をご紹介。">
   <meta name="twitter:image" content="https://kamurikiyama.org/assets/kanmuriki-wide.jpeg">
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Serif+JP:wght@400;600;700;900&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/booklet.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/training.css">
+  <link rel="stylesheet" href="css/people.css">
+  <link rel="stylesheet" href="css/lightbox.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/responsive.css">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
@@ -129,7 +142,10 @@
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-bg-wrapper">
-        <img src="assets/kanmuriki-wide.jpeg" alt="田園越しに望む冠着山" id="heroImage">
+        <picture>
+          <source srcset="assets/kanmuriki-wide.webp" type="image/webp">
+          <img src="assets/kanmuriki-wide.jpeg" alt="田園越しに望む冠着山" id="heroImage" width="1920" height="1440" fetchpriority="high">
+        </picture>
 
         <div class="hero-sparkles" aria-hidden="true">
           <span class="sparkle"></span>
@@ -196,11 +212,11 @@
           <div class="kataribe-photo-container reveal-child">
             <div class="kataribe-grid">
               <div class="kataribe-main">
-                <img src="kataribe.jpg" alt="更級かたりべの会の皆様" class="kataribe-photo" id="kataribeMainImg" loading="lazy">
+                <img src="kataribe.jpg" alt="更級かたりべの会の皆様" class="kataribe-photo" id="kataribeMainImg" width="554" height="431" loading="lazy">
               </div>
               <div class="kataribe-sub">
-                <img src="kataribe1.jpg" alt="語り部と演奏の様子" class="kataribe-photo-sub" id="kataribeSubImg1" loading="lazy">
-                <img src="kataribe2.jpg" alt="語り部の姨捨伝説イラスト" class="kataribe-photo-sub" id="kataribeSubImg2" loading="lazy">
+                <img src="kataribe1.jpg" alt="語り部と演奏の様子" class="kataribe-photo-sub" id="kataribeSubImg1" width="992" height="658" loading="lazy">
+                <img src="kataribe2.jpg" alt="語り部の姨捨伝説イラスト" class="kataribe-photo-sub" id="kataribeSubImg2" width="170" height="139" loading="lazy">
               </div>
             </div>
           </div>
@@ -273,7 +289,7 @@
             <div class="noh-photos-grid">
               <a href="https://www.youtube.com/watch?v=8dNSKdH33co&list=RD8dNSKdH33co&start_radio=1" target="_blank" rel="noopener noreferrer" class="noh-video-link" aria-label="能「姨捨」舞台写真（着座）の動画を再生する（YouTube、外部サイトへ遷移します）">
                 <div class="noh-photo-wrapper">
-                  <img src="assets/noh_sitting.jpg" alt="能「姨捨」舞台写真（着座）" class="noh-photo" loading="lazy">
+                  <img src="assets/noh_sitting.jpg" alt="能「姨捨」舞台写真（着座）" class="noh-photo" width="192" height="133" loading="lazy">
                   <div class="noh-play-overlay">
                     <div class="noh-play-btn">
                       <svg viewBox="0 0 24 24" fill="currentColor" width="36" height="36">
@@ -287,7 +303,7 @@
               
               <a href="https://www.youtube.com/watch?v=8dNSKdH33co&list=RD8dNSKdH33co&start_radio=1" target="_blank" rel="noopener noreferrer" class="noh-video-link" aria-label="能「姨捨」舞台写真（舞）の動画を再生する（YouTube、外部サイトへ遷移します）">
                 <div class="noh-photo-wrapper">
-                  <img src="assets/noh_dancing.png" alt="能「姨捨」舞台写真（舞）" class="noh-photo" loading="lazy">
+                  <img src="assets/noh_dancing.png" alt="能「姨捨」舞台写真（舞）" class="noh-photo" width="170" height="255" loading="lazy">
                   <div class="noh-play-overlay">
                     <div class="noh-play-btn">
                       <svg viewBox="0 0 24 24" fill="currentColor" width="36" height="36">
@@ -309,13 +325,13 @@
             
             <div class="noh-synopsis-gallery">
               <figure class="noh-synopsis-photo">
-                <img src="assets/noh_poster.jpg" alt="謡曲「姨捨」イメージ（秋乃月とシテ）" id="nohPosterImg" style="cursor: pointer;" loading="lazy">
+                <img src="assets/noh_poster.jpg" alt="謡曲「姨捨」イメージ（秋乃月とシテ）" id="nohPosterImg" style="cursor: pointer;" width="403" height="568" loading="lazy">
               </figure>
               <figure class="noh-synopsis-photo">
-                <img src="assets/noh_moon.jpg" alt="更級の満月と歴史的建造物（煙突と赤レンガ）" id="nohMoonImg" style="cursor: pointer;" loading="lazy">
+                <img src="assets/noh_moon.jpg" alt="更級の満月と歴史的建造物（煙突と赤レンガ）" id="nohMoonImg" style="cursor: pointer;" width="285" height="190" loading="lazy">
               </figure>
               <figure class="noh-synopsis-photo">
-                <img src="assets/noh_himebotaru.png" alt="冠着山の姫ボタル（発光）" id="nohHimebotaruImg" style="cursor: pointer;" loading="lazy">
+                <img src="assets/noh_himebotaru.png" alt="冠着山の姫ボタル（発光）" id="nohHimebotaruImg" style="cursor: pointer;" width="75" height="65" loading="lazy">
               </figure>
             </div>
           </div>
